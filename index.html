@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Buku Belajar Kelinci</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      overscroll-behavior: none;
+    }
+    * {
+      font-family: 'Nunito', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .page-flip {
+      animation: flipIn 0.5s ease-out;
+    }
+    @keyframes flipIn {
+      from { opacity: 0; transform: rotateY(-10deg) scale(0.95); }
+      to { opacity: 1; transform: rotateY(0) scale(1); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+    }
+    .bounce-hover:hover { animation: bounce 0.5s ease infinite; }
+    .wiggle-hover:hover { animation: wiggle 0.3s ease infinite; }
+    
+    .card-hover:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+    }
+    .nav-btn:hover { transform: scale(1.05); }
+    .rabbit-ear { animation: wiggle 2s ease-in-out infinite; }
+    
+    /* Canvas Styles */
+    canvas {
+        touch-action: none;
+        cursor: crosshair;
+        background-color: white;
+        border-radius: 1.5rem;
+        box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #fce7f3; }
+    ::-webkit-scrollbar-thumb { background: #ec4899; border-radius: 4px; }
+  </style>
+ </head>
+ <body class="h-full m-0 p-0 overflow-auto">
+  <div id="app" class="min-h-full w-full flex flex-col" style="background: linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 50%, #f9a8d4 100%);">
+   
+   <!-- Navigation -->
+   <nav class="sticky top-0 z-50 px-4 py-3 bg-gradient-to-r from-pink-500 to-pink-600 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-2">
+     <div class="flex items-center gap-2 cursor-pointer" onclick="playAudio('Buku Belajar Kelinci'); showPage('home')">
+      <svg class="w-8 h-8" viewbox="0 0 100 100"><ellipse cx="35" cy="25" rx="8" ry="20" fill="#fce7f3" stroke="#fff" stroke-width="2" class="rabbit-ear" /> <ellipse cx="65" cy="25" rx="8" ry="20" fill="#fce7f3" stroke="#fff" stroke-width="2" class="rabbit-ear" /> <circle cx="50" cy="55" r="30" fill="#fce7f3" stroke="#fff" stroke-width="2" /> <circle cx="40" cy="50" r="4" fill="#1f2937" /> <circle cx="60" cy="50" r="4" fill="#1f2937" /> <ellipse cx="50" cy="60" rx="5" ry="3" fill="#f9a8d4" /></svg>
+      <span class="text-white font-bold text-lg hidden sm:block">Kelinci Pinky</span>
+     </div>
+     
+     <div class="flex gap-1 sm:gap-2 overflow-x-auto pb-1 no-scrollbar">
+       <button onclick="playAudio('Ke Beranda'); showPage('home')" class="nav-btn px-3 py-1 bg-white/20 hover:bg-white/30 text-white rounded-full text-sm font-semibold whitespace-nowrap">🏠 Home</button> 
+       <button onclick="playAudio('Belajar Huruf'); showPage('letters')" class="nav-btn px-3 py-1 bg-white/20 hover:bg-white/30 text-white rounded-full text-sm font-semibold whitespace-nowrap">🔤 Huruf</button> 
+       <button onclick="playAudio('Belajar Angka'); showPage('numbers')" class="nav-btn px-3 py-1 bg-white/20 hover:bg-white/30 text-white rounded-full text-sm font-semibold whitespace-nowrap">🔢 Angka</button>
+       <button onclick="playAudio('Waktunya Kuis'); showPage('quiz')" class="nav-btn px-3 py-1 bg-yellow-400/80 hover:bg-yellow-400 text-white rounded-full text-sm font-bold whitespace-nowrap shadow-sm border border-yellow-200">🎮 Kuis</button>
+       <button onclick="playAudio('Ayo Menulis'); showPage('writing')" class="nav-btn px-3 py-1 bg-blue-400/80 hover:bg-blue-400 text-white rounded-full text-sm font-bold whitespace-nowrap shadow-sm border border-blue-200">✏️ Tulis</button>
+     </div>
+    </div>
+   </nav>
+
+   <!-- MAIN CONTENT AREA -->
+   <main class="flex-grow p-4 sm:p-6 overflow-x-hidden">
+       
+       <!-- HOME PAGE -->
+       <div id="page-home" class="page-flip max-w-4xl mx-auto">
+        <div class="relative rounded-3xl p-8 shadow-2xl mb-8 bg-white border-4 border-pink-400">
+         <div class="absolute top-4 left-4 text-4xl animate-bounce">🌸</div>
+         <div class="absolute bottom-4 right-4 text-4xl animate-pulse">🥕</div>
+         
+         <div class="flex flex-col items-center py-4">
+          <svg class="w-40 h-40 mb-4 bounce-hover cursor-pointer" onclick="playAudio('Halo teman-teman!')" viewbox="0 0 200 200">
+            <ellipse cx="70" cy="45" rx="15" ry="40" fill="#fce7f3" stroke="#ec4899" stroke-width="3" class="rabbit-ear" /> 
+            <ellipse cx="130" cy="45" rx="15" ry="40" fill="#fce7f3" stroke="#ec4899" stroke-width="3" class="rabbit-ear" /> 
+            <circle cx="100" cy="110" r="55" fill="#fce7f3" stroke="#ec4899" stroke-width="3" /> 
+            <circle cx="65" cy="120" r="12" fill="#fbcfe8" /> <circle cx="135" cy="120" r="12" fill="#fbcfe8" /> 
+            <circle cx="80" cy="100" r="10" fill="#1f2937" /> <circle cx="120" cy="100" r="10" fill="#1f2937" /> 
+            <ellipse cx="100" cy="120" rx="8" ry="6" fill="#f472b6" /> 
+            <path d="M88 132 Q100 145 112 132" stroke="#ec4899" stroke-width="3" fill="none" stroke-linecap="round" />
+          </svg>
+          <h1 class="text-3xl md:text-5xl font-extrabold text-center mb-2 text-pink-600">Buku Belajar Kelinci</h1>
+          <p class="text-lg text-center mb-6 text-pink-800">Belajar, Bermain, dan Menulis! 🐰✨</p>
+          
+          <div class="grid grid-cols-2 gap-4 w-full max-w-md">
+            <button onclick="showPage('letters')" class="wiggle-hover p-4 rounded-2xl bg-pink-500 text-white font-bold shadow-lg">🔤 Huruf</button> 
+            <button onclick="showPage('numbers')" class="wiggle-hover p-4 rounded-2xl bg-pink-400 text-white font-bold shadow-lg">🔢 Angka</button>
+            <button onclick="showPage('quiz')" class="wiggle-hover p-4 rounded-2xl bg-yellow-400 text-white font-bold shadow-lg">🎮 Kuis</button>
+            <button onclick="showPage('writing')" class="wiggle-hover p-4 rounded-2xl bg-blue-400 text-white font-bold shadow-lg">✏️ Menulis</button>
+          </div>
+         </div>
+        </div>
+       </div>
+
+       <!-- LETTERS PAGE -->
+       <div id="page-letters" class="page-flip max-w-5xl mx-auto hidden">
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl border-4 border-pink-300">
+         <h2 class="text-3xl font-extrabold text-center mb-6 text-pink-600">Huruf A - Z</h2>
+         <div id="letters-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
+        </div>
+       </div>
+
+       <!-- NUMBERS PAGE -->
+       <div id="page-numbers" class="page-flip max-w-5xl mx-auto hidden">
+        <div class="bg-white/90 rounded-3xl p-6 shadow-xl border-4 border-pink-300">
+         <h2 class="text-3xl font-extrabold text-center mb-6 text-pink-600">Angka 1 - 10</h2>
+         <div id="numbers-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4"></div>
+        </div>
+       </div>
+
+       <!-- QUIZ PAGE (NEW) -->
+       <div id="page-quiz" class="page-flip max-w-2xl mx-auto hidden flex-col items-center">
+         <div class="w-full bg-white rounded-3xl p-6 shadow-xl border-4 border-yellow-300 relative">
+            <div class="absolute top-0 right-0 transform -translate-y-1/2 translate-x-1/4 bg-yellow-400 text-white font-bold px-4 py-2 rounded-full shadow-md">
+                Skor: <span id="quiz-score">0</span>
+            </div>
+            
+            <div id="quiz-container" class="text-center">
+                <div class="text-6xl mb-4 animate-bounce">❓</div>
+                <h3 id="quiz-question-text" class="text-2xl font-bold text-gray-700 mb-6">Pertanyaan...</h3>
+                
+                <div id="quiz-options" class="grid grid-cols-2 gap-4">
+                    <!-- Options generated here -->
+                </div>
+                
+                <div id="quiz-feedback" class="mt-4 font-bold text-xl h-8"></div>
+            </div>
+            
+            <div class="mt-6 flex justify-center">
+                <button onclick="initQuiz()" class="bg-pink-100 hover:bg-pink-200 text-pink-600 px-6 py-2 rounded-full font-bold transition">Ulangi Kuis 🔄</button>
+            </div>
+         </div>
+       </div>
+
+       <!-- WRITING/TRACING PAGE (NEW) -->
+       <div id="page-writing" class="page-flip max-w-3xl mx-auto hidden">
+         <div class="bg-white rounded-3xl p-4 shadow-xl border-4 border-blue-300">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-blue-600">✏️ Ayo Menulis!</h2>
+                <div class="flex gap-2">
+                    <button onclick="prevTraceChar()" class="bg-gray-200 p-2 rounded-full hover:bg-gray-300">◀</button>
+                    <span id="trace-current-char" class="text-2xl font-bold w-12 text-center text-blue-500">A</span>
+                    <button onclick="nextTraceChar()" class="bg-gray-200 p-2 rounded-full hover:bg-gray-300">▶</button>
+                </div>
+            </div>
+
+            <div class="relative w-full aspect-[4/3] sm:aspect-[16/9] border-2 border-dashed border-gray-300 rounded-2xl bg-white overflow-hidden touch-none" id="canvas-container">
+                <canvas id="writing-canvas" class="w-full h-full"></canvas>
+            </div>
+
+            <div class="flex justify-center gap-4 mt-4">
+                <button onclick="clearCanvas()" class="bg-red-400 hover:bg-red-500 text-white px-6 py-3 rounded-xl font-bold shadow-md flex items-center gap-2">
+                    🗑️ Hapus
+                </button>
+                <button onclick="playAudio('Bagus sekali!'); confettiEffect()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-xl font-bold shadow-md flex items-center gap-2">
+                    ✅ Selesai
+                </button>
+            </div>
+            <p class="text-center text-gray-400 text-sm mt-2">Tebalkan garis putus-putus di atas</p>
+         </div>
+       </div>
+
+   </main>
+
+   <!-- MODALS (Letter & Number Details) -->
+   <div id="detail-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[100] p-4">
+    <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl border-4 border-pink-400 relative animate-bounce-in">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-2xl text-pink-400 hover:text-pink-600 bg-pink-100 rounded-full w-10 h-10 flex items-center justify-center">✖️</button>
+      
+      <div id="modal-main-content"></div> <!-- Dynamic Content -->
+      
+      <button id="modal-replay-btn" class="mt-6 bg-yellow-400 hover:bg-yellow-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transform active:scale-95 transition">
+          🔊 Dengar Lagi
+      </button>
+    </div>
+   </div>
+
+  </div>
+
+  <script>
+    // --- DATA ---
+    const letterData = [
+      { id: 'A', word: 'Apel', emoji: '🍎', phrase: 'A. Apel' },
+      { id: 'B', word: 'Bola', emoji: '⚽', phrase: 'Be. Bola' },
+      { id: 'C', word: 'Ceri', emoji: '🍒', phrase: 'Ce. Ceri' },
+      { id: 'D', word: 'Dinosaurus', emoji: '🦕', phrase: 'De. Dinosaurus' },
+      { id: 'E', word: 'Elang', emoji: '🦅', phrase: 'E. Elang' },
+      { id: 'F', word: 'Foto', emoji: '🖼️', phrase: 'Ef. Foto' },
+      { id: 'G', word: 'Gajah', emoji: '🐘', phrase: 'Ge. Gajah' },
+      { id: 'H', word: 'Hujan', emoji: '🌧️', phrase: 'Ha. Hujan' },
+      { id: 'I', word: 'Ikan', emoji: '🐟', phrase: 'I. Ikan' },
+      { id: 'J', word: 'Jerapah', emoji: '🦒', phrase: 'Je. Jerapah' },
+      { id: 'K', word: 'Kelinci', emoji: '🐰', phrase: 'Ka. Kelinci' },
+      { id: 'L', word: 'Lampu', emoji: '💡', phrase: 'El. Lampu' },
+      { id: 'M', word: 'Mobil', emoji: '🚗', phrase: 'Em. Mobil' },
+      { id: 'N', word: 'Nanas', emoji: '🍍', phrase: 'En. Nanas' },
+      { id: 'O', word: 'Obor', emoji: '🔥', phrase: 'O. Obor' },
+      { id: 'P', word: 'Pisang', emoji: '🍌', phrase: 'Pe. Pisang' },
+      { id: 'Q', word: 'Quran', emoji: '📖', phrase: 'Ki. Quran' },
+      { id: 'R', word: 'Rumah', emoji: '🏠', phrase: 'Er. Rumah' },
+      { id: 'S', word: 'Sapi', emoji: '🐄', phrase: 'Es. Sapi' },
+      { id: 'T', word: 'Topi', emoji: '🎩', phrase: 'Te. Topi' },
+      { id: 'U', word: 'Uang', emoji: '💵', phrase: 'U. Uang' },
+      { id: 'V', word: 'Vas', emoji: '🏺', phrase: 'Ve. Vas' },
+      { id: 'W', word: 'Wortel', emoji: '🥕', phrase: 'We. Wortel' },
+      { id: 'X', word: 'Xilofon', emoji: '🎹', phrase: 'Eks. Xilofon' },
+      { id: 'Y', word: 'Yoyo', emoji: '🪀', phrase: 'Ye. Yoyo' },
+      { id: 'Z', word: 'Zebra', emoji: '🦓', phrase: 'Zet. Zebra' }
+    ];
+
+    const numberData = Array.from({length: 10}, (_, i) => ({
+        id: i + 1,
+        word: ['Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh'][i],
+        phrase: (i + 1) + '. ' + ['Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh'][i],
+        emoji: '⭐'
+    }));
+
+    // --- AUDIO ---
+    function playAudio(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'id-ID'; 
+        utterance.rate = 0.9;
+        utterance.pitch = 1.1;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // --- NAVIGATION ---
+    function showPage(pageId) {
+        // Hide all pages
+        ['home', 'letters', 'numbers', 'quiz', 'writing'].forEach(p => {
+            document.getElementById(`page-${p}`).classList.add('hidden');
+        });
+        
+        // Show target
+        const target = document.getElementById(`page-${pageId}`);
+        target.classList.remove('hidden');
+        target.classList.remove('page-flip');
+        void target.offsetWidth; // Trigger reflow
+        target.classList.add('page-flip');
+
+        if(pageId === 'quiz') initQuiz();
+        if(pageId === 'writing') initCanvas();
+        closeModal();
+    }
+
+    // --- GENERATORS ---
+    function initGrids() {
+        // Letters
+        const lGrid = document.getElementById('letters-grid');
+        lGrid.innerHTML = letterData.map(d => `
+            <div onclick="openModal('letter', '${d.id}')" class="card-hover bg-pink-100 rounded-xl p-3 flex flex-col items-center justify-center border-2 border-pink-200 cursor-pointer aspect-square">
+                <span class="text-3xl font-bold text-pink-600">${d.id}</span>
+                <span class="text-2xl">${d.emoji}</span>
+            </div>
+        `).join('');
+
+        // Numbers
+        const nGrid = document.getElementById('numbers-grid');
+        nGrid.innerHTML = numberData.map(d => `
+            <div onclick="openModal('number', ${d.id})" class="card-hover bg-blue-100 rounded-xl p-4 flex flex-col items-center justify-center border-2 border-blue-200 cursor-pointer aspect-square">
+                <span class="text-4xl font-bold text-blue-600">${d.id}</span>
+                <span class="text-sm font-semibold text-blue-400">${d.word}</span>
+            </div>
+        `).join('');
+    }
+
+    // --- MODAL SYSTEM ---
+    function openModal(type, id) {
+        const modal = document.getElementById('detail-modal');
+        const content = document.getElementById('modal-main-content');
+        const btn = document.getElementById('modal-replay-btn');
+        
+        let data;
+        if (type === 'letter') {
+            data = letterData.find(d => d.id === id);
+            content.innerHTML = `
+                <div class="text-8xl font-black text-pink-500 mb-2">${data.id}</div>
+                <div class="text-6xl mb-4 animate-bounce">${data.emoji}</div>
+                <div class="text-3xl font-bold text-gray-700">${data.word}</div>
+            `;
+        } else {
+            data = numberData.find(d => d.id === id);
+            // Create dots for numbers
+            let dots = '';
+            for(let i=0; i<data.id; i++) dots += `<span class="inline-block animate-pulse">⭐</span>`;
+            
+            content.innerHTML = `
+                <div class="text-8xl font-black text-blue-500 mb-2">${data.id}</div>
+                <div class="text-3xl font-bold text-gray-700 mb-4">${data.word}</div>
+                <div class="flex flex-wrap justify-center gap-1 text-2xl text-yellow-400 max-w-[200px] mx-auto bg-blue-50 p-2 rounded-lg">${dots}</div>
+            `;
+        }
+
+        modal.classList.remove('hidden');
+        playAudio(data.phrase);
+        btn.onclick = () => playAudio(data.phrase);
+    }
+
+    function closeModal() {
+        document.getElementById('detail-modal').classList.add('hidden');
+        window.speechSynthesis.cancel();
+    }
+
+    // --- QUIZ LOGIC ---
+    let quizScore = 0;
+    
+    function initQuiz() {
+        quizScore = 0;
+        document.getElementById('quiz-score').innerText = quizScore;
+        nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+        // Randomly choose Number or Letter question
+        const isLetter = Math.random() > 0.5;
+        const dataset = isLetter ? letterData : numberData;
+        
+        // Pick target
+        const target = dataset[Math.floor(Math.random() * dataset.length)];
+        
+        // Generate options (1 correct, 3 wrong)
+        let options = [target];
+        while(options.length < 4) {
+            const r = dataset[Math.floor(Math.random() * dataset.length)];
+            if(!options.includes(r)) options.push(r);
+        }
+        options.sort(() => Math.random() - 0.5); // Shuffle
+
+        // Render UI
+        const questionText = isLetter ? `Mana huruf "${target.id}"?` : `Mana angka "${target.id}"?`;
+        document.getElementById('quiz-question-text').innerText = questionText;
+        playAudio(questionText);
+
+        const grid = document.getElementById('quiz-options');
+        grid.innerHTML = options.map(opt => `
+            <button onclick="checkAnswer('${opt.id}', '${target.id}', this)" class="bg-gray-100 hover:bg-white border-b-4 border-gray-300 active:border-b-0 rounded-2xl p-6 text-4xl font-bold transition-all shadow-sm">
+                ${opt.id}
+            </button>
+        `).join('');
+        
+        document.getElementById('quiz-feedback').innerText = '';
+    }
+
+    function checkAnswer(selected, correct, btnElement) {
+        const feedback = document.getElementById('quiz-feedback');
+        
+        // Disable buttons
+        const btns = document.querySelectorAll('#quiz-options button');
+        btns.forEach(b => b.disabled = true);
+
+        if(selected == correct) {
+            quizScore += 10;
+            document.getElementById('quiz-score').innerText = quizScore;
+            feedback.innerText = "🎉 Benar! Hebat!";
+            feedback.className = "mt-4 font-bold text-xl text-green-600 animate-bounce";
+            btnElement.classList.add('bg-green-200', 'border-green-400');
+            playAudio("Benar! Kamu hebat.");
+            setTimeout(nextQuizQuestion, 2000);
+        } else {
+            feedback.innerText = "❌ Ups, coba lagi ya!";
+            feedback.className = "mt-4 font-bold text-xl text-red-500";
+            btnElement.classList.add('bg-red-200', 'border-red-400');
+            playAudio("Salah. Coba lagi.");
+            setTimeout(() => {
+                btns.forEach(b => b.disabled = false);
+                btnElement.classList.remove('bg-red-200', 'border-red-400');
+                feedback.innerText = '';
+            }, 1500);
+        }
+    }
+
+    // --- WRITING/TRACING CANVAS ---
+    const canvas = document.getElementById('writing-canvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+    let traceIndex = 0;
+    const allChars = [...Array.from({length:10},(_,i)=>i+1), ...letterData.map(l=>l.id)]; // [1..10, A..Z]
+    
+    function initCanvas() {
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        setTraceChar(0);
+    }
+
+    function resizeCanvas() {
+        const container = document.getElementById('canvas-container');
+        canvas.width = container.clientWidth;
+        canvas.height = container.clientHeight;
+        if(document.getElementById('page-writing').classList.contains('hidden') === false) {
+             drawGuide(allChars[traceIndex]);
+        }
+    }
+
+    function setTraceChar(idx) {
+        if(idx < 0) idx = 0;
+        if(idx >= allChars.length) idx = allChars.length - 1;
+        traceIndex = idx;
+        document.getElementById('trace-current-char').innerText = allChars[traceIndex];
+        playAudio("Ayo tulis " + allChars[traceIndex]);
+        clearCanvas();
+    }
+
+    function nextTraceChar() { setTraceChar(traceIndex + 1); }
+    function prevTraceChar() { setTraceChar(traceIndex - 1); }
+
+    function drawGuide(char) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.save();
+        ctx.font = `bold ${canvas.height * 0.7}px Nunito`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        
+        // Dashed Guide
+        ctx.strokeStyle = '#e5e7eb'; // Light gray
+        ctx.lineWidth = 4;
+        ctx.setLineDash([10, 10]); // Titik-titik/Garis putus
+        ctx.strokeText(char, canvas.width/2, canvas.height/2);
+        
+        // Fill light
+        ctx.fillStyle = '#f9fafb';
+        ctx.fillText(char, canvas.width/2, canvas.height/2);
+        ctx.restore();
+    }
+
+    function clearCanvas() {
+        drawGuide(allChars[traceIndex]);
+    }
+
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+            x: clientX - rect.left,
+            y: clientY - rect.top
+        };
+    }
+
+    function startDraw(e) {
+        isDrawing = true;
+        draw(e);
+    }
+
+    function endDraw() {
+        isDrawing = false;
+        ctx.beginPath();
+    }
+
+    function draw(e) {
+        if (!isDrawing) return;
+        e.preventDefault(); // Prevent scrolling on mobile
+        
+        const pos = getPos(e);
+        
+        ctx.lineWidth = 15;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#3b82f6'; // Blue ink
+        
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+    }
+
+    // Canvas Events
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseout', endDraw);
+    
+    canvas.addEventListener('touchstart', startDraw, {passive: false});
+    canvas.addEventListener('touchend', endDraw);
+    canvas.addEventListener('touchmove', draw, {passive: false});
+
+    // Fun Confetti effect (Simple CSS based fallback logic or simple visual trigger)
+    function confettiEffect() {
+        const btn = document.querySelector('#page-writing button.bg-green-500');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = "🌟🌟🌟";
+        setTimeout(() => btn.innerHTML = originalText, 1000);
+    }
+
+    // --- INIT ---
+    initGrids();
+  </script>
+ </body>
+</html>
